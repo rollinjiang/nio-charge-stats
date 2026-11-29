@@ -911,5 +911,16 @@
     "power_charge_device_num_total": 32932,
     "public_charger_num": 1785405,
     "charger_other_brand_energy_rate": 86.86950941680016
+  },
+  {
+    "date": "2026-11-29",
+    "fetched_at": "2026-11-29T07:47:24.047Z",
+    "power_swap_charge_device_num_total": 9931,
+    "power_charge_station_device_num_total": 5624,
+    "swap_station_num_for_com": 4307,
+    "intercity_swap_station_num": 1088,
+    "power_charge_device_num_total": 32943,
+    "public_charger_num": 1787209,
+    "charger_other_brand_energy_rate": 86.87267431614657
   }
 ]

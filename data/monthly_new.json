@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T21:50:22.766Z",
+  "generated_at": "2026-12-03T15:12:40.903Z",
   "months": {
     "2026-09": {
       "month": "2026-09",
@@ -76,10 +76,10 @@
     "2026-12": {
       "month": "2026-12",
       "start_date": "2026-12-01",
-      "end_date": "2026-12-02",
+      "end_date": "2026-12-03",
       "period_start": "2026-12-01",
-      "period_end": "2026-12-02",
-      "days": 2,
+      "period_end": "2026-12-03",
+      "days": 3,
       "is_partial": false,
       "is_complete": false,
       "swap": {

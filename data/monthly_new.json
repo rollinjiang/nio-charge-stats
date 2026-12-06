@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:45:58.423Z",
+  "generated_at": "2026-12-06T07:57:12.170Z",
   "months": {
     "2026-09": {
       "month": "2026-09",
@@ -76,17 +76,17 @@
     "2026-12": {
       "month": "2026-12",
       "start_date": "2026-12-01",
-      "end_date": "2026-12-05",
+      "end_date": "2026-12-06",
       "period_start": "2026-12-01",
-      "period_end": "2026-12-05",
-      "days": 5,
+      "period_end": "2026-12-06",
+      "days": 6,
       "is_partial": false,
       "is_complete": false,
       "swap": {
         "baseline_date": "2026-11-30",
         "baseline_value": 4307,
-        "end_value": 4332,
-        "new_count": 25,
+        "end_value": 4334,
+        "new_count": 27,
         "is_first_month": false
       },
       "charge": {

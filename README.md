@@ -3,7 +3,8 @@
 每天 08:30 (CST) 自动从蔚来官网充电地图公开接口抓取四个关键指标，生成日/周/月/年四维度趋势的云端看板。
 
 > 在线看板：`index.html`（全国维度）与 `province.html`（分省维度），可通过 WorkBuddy 部署或 GitHub Pages 托管。
-> 数据接口：`chargermap-fe-gateway.nio.com/.../indicator/basic/summary`（无需登录，无需绕过 WAF，裸 HTTP 即可）。
+> 数据接口：`gateway-front-external.nio.com/moat/100119/pe/powermap/h5/charge-map/v1/indicator/basic/summary`（无需登录，无需绕过 WAF，裸 HTTP 即可）。
+> 注：旧网关 `chargermap-fe-gateway.nio.com` 已于 2026-12-10 下线（所有路由 404）。
 
 ## 关键指标
 

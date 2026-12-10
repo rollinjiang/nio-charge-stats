@@ -54,7 +54,8 @@
 ## 技术方案
 
 ### 关键突破：接口完全开放（最终方案）
-- **EdgeOne 风控只作用于 `www.nio.cn` 主站**，数据网关 `chargermap-fe-gateway.nio.com` **无风控**。
+- **EdgeOne 风控只作用于 `www.nio.cn` 主站**，数据网关 `gateway-front-external.nio.com` **无风控**。
+- **2026-12-10 网关迁移**：旧 `chargermap-fe-gateway.nio.com/pe/bff/gateway/...` 全部 404（`no Route matched`），新路径为 `gateway-front-external.nio.com/moat/100119/pe/powermap/h5/charge-map/...`，参数 `channel=default` 且需 `hash_type=sha256`。
 - 数据接口 `/v1/indicator/basic/summary`：无需登录、无需浏览器、**裸 curl 即可返回明文**（encrypt_type=0）。实测：裸请求 HTTP 200，连续 5 次全部 success。
 - **接口开放 CORS**（`access-control-allow-origin: *`），浏览器可跨域直连。
 

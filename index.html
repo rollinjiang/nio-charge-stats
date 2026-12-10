@@ -617,9 +617,19 @@ function buildDailyNewOption(){
         const i = params[0].dataIndex; const p = pts[i];
         if (p.missing) return `<b>${p.date}</b><br><span style="opacity:.7">当日无抓取记录</span>`;
         const firstNote = p.is_first ? '<br><span style="opacity:.7">首次抓取日，无前值可比</span>' : '';
+        // 若基线不是前一天，说明中间有缺口，本柱包含缺口日累计
+        let gapNote = '';
+        if (p.baseline_date) {
+          const d = new Date(p.baseline_date + 'T00:00:00Z');
+          d.setUTCDate(d.getUTCDate() + 1);
+          if (d.toISOString().slice(0,10) !== p.date) {
+            const days = Math.round((new Date(p.date+'T00:00:00Z') - new Date(p.baseline_date+'T00:00:00Z')) / 86400000);
+            gapNote = `<br><span style="color:#FB8C00">⚠ 含缺口日累计：${p.baseline_date} → ${p.date} 共 ${days} 天</span>`;
+          }
+        }
         return `<b>${p.date}</b><br>当日新增换电站：<b style="color:#E60012">${p.new_count === null ? '—' : p.new_count}</b> 座<br>`+
                (p.new_count === null ? '' :
-               `<span style="opacity:.7">区间 ${p.baseline_value} → ${p.end_value}（基线 ${p.baseline_date}）</span>`) + firstNote;
+               `<span style="opacity:.7">区间 ${p.baseline_value} → ${p.end_value}（基线 ${p.baseline_date}）</span>`) + gapNote + firstNote;
       },
     },
     xAxis:{

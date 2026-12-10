@@ -13,8 +13,8 @@ const DATA_DIR = path.join(PROJECT_ROOT, 'data');
 
 const CHROME_BIN = '/Users/rollin/Library/Caches/ms-playwright/chromium-1234/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 
-const BASE = 'https://chargermap-fe-gateway.nio.com/pe/bff/gateway/powermap/h5/charge-map';
-const COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&app_id=100119&channel=official&brand=nio';
+const BASE = 'https://gateway-front-external.nio.com/moat/100119/pe/powermap/h5/charge-map';
+const COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&channel=default&brand=nio&hash_type=sha256';
 
 // 指标定义：code -> { name, short }
 const INDICATORS = [

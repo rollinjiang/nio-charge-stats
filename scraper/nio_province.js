@@ -13,8 +13,8 @@ const path = require('path');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 
-const BASE = 'https://chargermap-fe-gateway.nio.com/pe/bff/gateway/powermap/h5/charge-map';
-const COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&app_id=100119&channel=official&brand=nio';
+const BASE = 'https://gateway-front-external.nio.com/moat/100119/pe/powermap/h5/charge-map';
+const COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&channel=default&brand=nio&hash_type=sha256';
 
 // 全国 31 个省级行政区（GB/T 2260 行政区划代码）
 const PROVINCES = [

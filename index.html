@@ -237,9 +237,11 @@ const DATA_SOURCES = [
 // 实时接口：CORS 已开放(access-control-allow-origin: *)，
 // 浏览器可直接请求，无需后端/定时任务。即使电脑未开机，
 // 打开页面也能看到最新真实数据。
+// 2026-12-10 接口迁移：chargermap-fe-gateway.nio.com → gateway-front-external.nio.com
+// 旧域名已返回 404 "no Route matched"，必须使用新网关（路径带 /moat/<appId>/ 前缀）
 // ============================================================
-const REALTIME_API = 'https://chargermap-fe-gateway.nio.com/pe/bff/gateway/powermap/h5/charge-map/v1/indicator/basic/summary';
-const REALTIME_COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&app_id=100119&channel=official&brand=nio';
+const REALTIME_API = 'https://gateway-front-external.nio.com/moat/100119/pe/powermap/h5/charge-map/v1/indicator/basic/summary';
+const REALTIME_COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&channel=default&brand=nio&hash_type=sha256';
 const REALTIME_INDICATORS = [
   'power_swap_charge_device_num_total','power_charge_station_device_num_total',
   'swap_station_num_for_com','intercity_swap_station_num',
@@ -247,11 +249,15 @@ const REALTIME_INDICATORS = [
 ];
 
 async function fetchRealtime(){
+  const ctl = new AbortController();
+  const timer = setTimeout(()=>ctl.abort(), 8000);   // 接口挂起时不要无限等待
   try{
     const url = `${REALTIME_API}?${REALTIME_COMMON}&indicators=${REALTIME_INDICATORS.join(',')}&dim_code=region_code&dim_value=000000&timestamp=${Date.now()}`;
-    const res = await fetch(url, { headers:{accept:'application/json'} });
+    const res = await fetch(url, { headers:{accept:'application/json'}, cache:'no-store', signal: ctl.signal });
+    clearTimeout(timer);
     if(!res.ok) throw new Error('HTTP '+res.status);
     const json = await res.json();
+    if(json?.result_code && json.result_code !== 'success') throw new Error('result_code '+json.result_code);
     const map = json?.data?.indicator_map || {};
     const out = {};
     for(const [code,item] of Object.entries(map)){
@@ -261,6 +267,7 @@ async function fetchRealtime(){
     if(Object.keys(out).length) return out;
     throw new Error('empty');
   }catch(e){
+    clearTimeout(timer);
     console.warn('[realtime] 实时数据获取失败，回退到快照:', e.message);
     return null;
   }

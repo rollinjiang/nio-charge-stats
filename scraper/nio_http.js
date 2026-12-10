@@ -1,7 +1,9 @@
 // ============================================================
 // NIO 充换电指标 · 每日抓取（轻量 HTTP 版，无需浏览器）
 //
-// 重要发现：数据接口 chargermap-fe-gateway.nio.com 完全开放
+// 数据接口：gateway-front-external.nio.com（2026-12-10 迁移）
+//   - 旧域名 chargermap-fe-gateway.nio.com 已下线，所有路由返回 404 "no Route matched"
+//   - 新网关路径带 /moat/<appId>/ 前缀，appId=100119
 //   - 无需登录、无需浏览器、无需绕过 WAF
 //   - 裸 curl 即可返回明文数据（encrypt_type=0）
 //   - 风控(EdgeOne)只作用于 www.nio.cn 主站，不影响此 API 网关
@@ -12,8 +14,8 @@ const path = require('path');
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
 
-const BASE = 'https://chargermap-fe-gateway.nio.com/pe/bff/gateway/powermap/h5/charge-map';
-const COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&app_id=100119&channel=official&brand=nio';
+const BASE = 'https://gateway-front-external.nio.com/moat/100119/pe/powermap/h5/charge-map';
+const COMMON = 'app_ver=5.2.0&client=pc&container=brower&lang=zh&region=CN&channel=default&brand=nio&hash_type=sha256';
 
 const INDICATORS = [
   'power_swap_charge_device_num_total',   // 蔚来能源充换电站总数

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:43:16.927Z",
+  "generated_at": "2026-12-18T17:47:11.986Z",
   "latest_date": "2026-12-18",
   "total_days": 101,
   "metrics": [
@@ -50,24 +50,24 @@
     "power_swap_charge_device_num_total": {
       "label": "蔚来能源充换电站总数",
       "short": "充换电站总数",
-      "value": 10078,
-      "delta": 5,
+      "value": 10087,
+      "delta": 14,
       "delta_days": 1,
       "prev_value": 10073
     },
     "swap_station_num_for_com": {
       "label": "换电站数量",
       "short": "换电站",
-      "value": 4386,
-      "delta": 0,
+      "value": 4395,
+      "delta": 9,
       "delta_days": 1,
       "prev_value": 4386
     },
     "intercity_swap_station_num": {
       "label": "高速公路换电站",
       "short": "高速换电站",
-      "value": 1097,
-      "delta": 0,
+      "value": 1099,
+      "delta": 2,
       "delta_days": 1,
       "prev_value": 1097
     },
@@ -604,7 +604,7 @@
         },
         {
           "x": "2026-12-18",
-          "y": 10078,
+          "y": 10087,
           "label": "2026-12-18"
         }
       ]
@@ -1116,7 +1116,7 @@
         },
         {
           "x": "2026-12-18",
-          "y": 4386,
+          "y": 4395,
           "label": "2026-12-18"
         }
       ]
@@ -1628,7 +1628,7 @@
         },
         {
           "x": "2026-12-18",
-          "y": 1097,
+          "y": 1099,
           "label": "2026-12-18"
         }
       ]
@@ -3248,7 +3248,7 @@
         },
         {
           "x": "2026-W51",
-          "y": 10078,
+          "y": 10087,
           "label": "2026-W51"
         }
       ]
@@ -3330,7 +3330,7 @@
         },
         {
           "x": "2026-W51",
-          "y": 4386,
+          "y": 4395,
           "label": "2026-W51"
         }
       ]
@@ -3412,7 +3412,7 @@
         },
         {
           "x": "2026-W51",
-          "y": 1097,
+          "y": 1099,
           "label": "2026-W51"
         }
       ]
@@ -3687,7 +3687,7 @@
         },
         {
           "x": "2026-12",
-          "y": 10078,
+          "y": 10087,
           "label": "2026-12"
         }
       ]
@@ -3714,7 +3714,7 @@
         },
         {
           "x": "2026-12",
-          "y": 4386,
+          "y": 4395,
           "label": "2026-12"
         }
       ]
@@ -3741,7 +3741,7 @@
         },
         {
           "x": "2026-12",
-          "y": 1097,
+          "y": 1099,
           "label": "2026-12"
         }
       ]
@@ -3836,7 +3836,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 10078,
+          "y": 10087,
           "label": "2026"
         }
       ]
@@ -3848,7 +3848,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 4386,
+          "y": 4395,
           "label": "2026"
         }
       ]
@@ -3860,7 +3860,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 1097,
+          "y": 1099,
           "label": "2026"
         }
       ]
@@ -3956,8 +3956,8 @@
           },
           {
             "month": "2026-12",
-            "new_count": 79,
-            "end_value": 4386,
+            "new_count": 88,
+            "end_value": 4395,
             "baseline_value": 4307,
             "baseline_date": "2026-11-30",
             "is_complete": false,
@@ -4177,8 +4177,8 @@
       },
       {
         "date": "2026-12-18",
-        "new_count": 0,
-        "end_value": 4386,
+        "new_count": 9,
+        "end_value": 4395,
         "baseline_date": "2026-12-17",
         "baseline_value": 4386,
         "missing": false
@@ -4419,8 +4419,8 @@
       },
       {
         "date": "2026-12-18",
-        "new_count": 0,
-        "end_value": 4386,
+        "new_count": 9,
+        "end_value": 4395,
         "baseline_date": "2026-12-17",
         "baseline_value": 4386,
         "missing": false
@@ -5246,29 +5246,29 @@
       },
       {
         "date": "2026-12-18",
-        "new_count": 0,
-        "end_value": 4386,
+        "new_count": 9,
+        "end_value": 4395,
         "baseline_date": "2026-12-17",
         "baseline_value": 4386,
         "missing": false
       }
     ],
-    "total_new": 79,
+    "total_new": 88,
     "days_counted": 16,
     "days_total": 18,
     "stats": {
       "month": {
-        "total_new": 79,
+        "total_new": 88,
         "days_counted": 16,
         "days_total": 18
       },
       "last30": {
-        "total_new": 117,
+        "total_new": 126,
         "days_counted": 28,
         "days_total": 30
       },
       "all": {
-        "total_new": 315,
+        "total_new": 324,
         "days_counted": 100,
         "days_total": 103
       }
@@ -5286,7 +5286,7 @@
     "month_baseline_date": "2026-11-30",
     "year_baseline_date": "2025-12-31",
     "month_delta": {
-      "value": 79,
+      "value": 88,
       "baseline_date": "2026-11-30",
       "baseline_value": 4307,
       "has_baseline": true,
@@ -5294,7 +5294,7 @@
       "is_partial": false
     },
     "year_delta": {
-      "value": 710,
+      "value": 719,
       "baseline_date": "2025-12-31",
       "baseline_value": 3676,
       "has_baseline": true,

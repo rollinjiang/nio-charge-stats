@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T22:50:13.705Z",
-  "latest_date": "2026-12-28",
-  "total_days": 111,
+  "generated_at": "2026-12-29T07:31:09.815Z",
+  "latest_date": "2026-12-29",
+  "total_days": 112,
   "metrics": [
     {
       "key": "power_swap_charge_device_num_total",
@@ -50,50 +50,50 @@
     "power_swap_charge_device_num_total": {
       "label": "蔚来能源充换电站总数",
       "short": "充换电站总数",
-      "value": 10221,
-      "delta": 19,
+      "value": 10234,
+      "delta": 13,
       "delta_days": 1,
-      "prev_value": 10202
+      "prev_value": 10221
     },
     "swap_station_num_for_com": {
       "label": "换电站数量",
       "short": "换电站",
-      "value": 4472,
-      "delta": 11,
+      "value": 4479,
+      "delta": 7,
       "delta_days": 1,
-      "prev_value": 4461
+      "prev_value": 4472
     },
     "intercity_swap_station_num": {
       "label": "高速公路换电站",
       "short": "高速换电站",
-      "value": 1111,
-      "delta": 10,
+      "value": 1113,
+      "delta": 2,
       "delta_days": 1,
-      "prev_value": 1101
+      "prev_value": 1111
     },
     "power_charge_station_device_num_total": {
       "label": "蔚来能源充电站数量",
       "short": "充电站",
-      "value": 5749,
-      "delta": 8,
+      "value": 5755,
+      "delta": 6,
       "delta_days": 1,
-      "prev_value": 5741
+      "prev_value": 5749
     },
     "power_charge_device_num_total": {
       "label": "充电设备总数",
       "short": "充电设备",
-      "value": 33627,
-      "delta": 48,
+      "value": 33672,
+      "delta": 45,
       "delta_days": 1,
-      "prev_value": 33579
+      "prev_value": 33627
     },
     "public_charger_num": {
       "label": "公共充电桩数",
       "short": "公共充电桩",
-      "value": 1793369,
-      "delta": 140,
+      "value": 1793880,
+      "delta": 511,
       "delta_days": 1,
-      "prev_value": 1793229
+      "prev_value": 1793369
     }
   },
   "daily": {
@@ -656,6 +656,11 @@
           "x": "2026-12-28",
           "y": 10221,
           "label": "2026-12-28"
+        },
+        {
+          "x": "2026-12-29",
+          "y": 10234,
+          "label": "2026-12-29"
         }
       ]
     },
@@ -1218,6 +1223,11 @@
           "x": "2026-12-28",
           "y": 4472,
           "label": "2026-12-28"
+        },
+        {
+          "x": "2026-12-29",
+          "y": 4479,
+          "label": "2026-12-29"
         }
       ]
     },
@@ -1780,6 +1790,11 @@
           "x": "2026-12-28",
           "y": 1111,
           "label": "2026-12-28"
+        },
+        {
+          "x": "2026-12-29",
+          "y": 1113,
+          "label": "2026-12-29"
         }
       ]
     },
@@ -2342,6 +2357,11 @@
           "x": "2026-12-28",
           "y": 5749,
           "label": "2026-12-28"
+        },
+        {
+          "x": "2026-12-29",
+          "y": 5755,
+          "label": "2026-12-29"
         }
       ]
     },
@@ -2904,6 +2924,11 @@
           "x": "2026-12-28",
           "y": 33627,
           "label": "2026-12-28"
+        },
+        {
+          "x": "2026-12-29",
+          "y": 33672,
+          "label": "2026-12-29"
         }
       ]
     },
@@ -3466,6 +3491,11 @@
           "x": "2026-12-28",
           "y": 1793369,
           "label": "2026-12-28"
+        },
+        {
+          "x": "2026-12-29",
+          "y": 1793880,
+          "label": "2026-12-29"
         }
       ]
     }
@@ -3558,7 +3588,7 @@
         },
         {
           "x": "2026-W53",
-          "y": 10221,
+          "y": 10234,
           "label": "2026-W53"
         }
       ]
@@ -3650,7 +3680,7 @@
         },
         {
           "x": "2026-W53",
-          "y": 4472,
+          "y": 4479,
           "label": "2026-W53"
         }
       ]
@@ -3742,7 +3772,7 @@
         },
         {
           "x": "2026-W53",
-          "y": 1111,
+          "y": 1113,
           "label": "2026-W53"
         }
       ]
@@ -3834,7 +3864,7 @@
         },
         {
           "x": "2026-W53",
-          "y": 5749,
+          "y": 5755,
           "label": "2026-W53"
         }
       ]
@@ -3926,7 +3956,7 @@
         },
         {
           "x": "2026-W53",
-          "y": 33627,
+          "y": 33672,
           "label": "2026-W53"
         }
       ]
@@ -4018,7 +4048,7 @@
         },
         {
           "x": "2026-W53",
-          "y": 1793369,
+          "y": 1793880,
           "label": "2026-W53"
         }
       ]
@@ -4047,7 +4077,7 @@
         },
         {
           "x": "2026-12",
-          "y": 10221,
+          "y": 10234,
           "label": "2026-12"
         }
       ]
@@ -4074,7 +4104,7 @@
         },
         {
           "x": "2026-12",
-          "y": 4472,
+          "y": 4479,
           "label": "2026-12"
         }
       ]
@@ -4101,7 +4131,7 @@
         },
         {
           "x": "2026-12",
-          "y": 1111,
+          "y": 1113,
           "label": "2026-12"
         }
       ]
@@ -4128,7 +4158,7 @@
         },
         {
           "x": "2026-12",
-          "y": 5749,
+          "y": 5755,
           "label": "2026-12"
         }
       ]
@@ -4155,7 +4185,7 @@
         },
         {
           "x": "2026-12",
-          "y": 33627,
+          "y": 33672,
           "label": "2026-12"
         }
       ]
@@ -4182,7 +4212,7 @@
         },
         {
           "x": "2026-12",
-          "y": 1793369,
+          "y": 1793880,
           "label": "2026-12"
         }
       ]
@@ -4196,7 +4226,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 10221,
+          "y": 10234,
           "label": "2026"
         }
       ]
@@ -4208,7 +4238,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 4472,
+          "y": 4479,
           "label": "2026"
         }
       ]
@@ -4220,7 +4250,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 1111,
+          "y": 1113,
           "label": "2026"
         }
       ]
@@ -4232,7 +4262,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 5749,
+          "y": 5755,
           "label": "2026"
         }
       ]
@@ -4244,7 +4274,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 33627,
+          "y": 33672,
           "label": "2026"
         }
       ]
@@ -4256,7 +4286,7 @@
       "points": [
         {
           "x": "2026",
-          "y": 1793369,
+          "y": 1793880,
           "label": "2026"
         }
       ]
@@ -4316,16 +4346,16 @@
           },
           {
             "month": "2026-12",
-            "new_count": 165,
-            "end_value": 4472,
+            "new_count": 172,
+            "end_value": 4479,
             "baseline_value": 4307,
             "baseline_date": "2026-11-30",
             "is_complete": false,
             "is_first_month": false,
             "is_partial": false,
             "period_start": "2026-12-01",
-            "period_end": "2026-12-28",
-            "days": 26
+            "period_end": "2026-12-29",
+            "days": 27
           }
         ]
       },
@@ -4375,16 +4405,16 @@
           },
           {
             "month": "2026-12",
-            "new_count": 116,
-            "end_value": 5749,
+            "new_count": 122,
+            "end_value": 5755,
             "baseline_value": 5633,
             "baseline_date": "2026-11-30",
             "is_complete": false,
             "is_first_month": false,
             "is_partial": false,
             "period_start": "2026-12-01",
-            "period_end": "2026-12-28",
-            "days": 26
+            "period_end": "2026-12-29",
+            "days": 27
           }
         ]
       }
@@ -4394,7 +4424,7 @@
     "month": "2026-12",
     "month_label": "2026 年 12 月",
     "start_date": "2026-12-01",
-    "end_date": "2026-12-28",
+    "end_date": "2026-12-29",
     "metric_key": "swap_station_num_for_com",
     "label": "本月每日新增换电站数量",
     "unit": "座",
@@ -4622,17 +4652,17 @@
         "baseline_date": "2026-12-27",
         "baseline_value": 4461,
         "missing": false
+      },
+      {
+        "date": "2026-12-29",
+        "new_count": 7,
+        "end_value": 4479,
+        "baseline_date": "2026-12-28",
+        "baseline_value": 4472,
+        "missing": false
       }
     ],
     "last30": [
-      {
-        "date": "2026-11-29",
-        "new_count": 7,
-        "end_value": 4307,
-        "baseline_date": "2026-11-28",
-        "baseline_value": 4300,
-        "missing": false
-      },
       {
         "date": "2026-11-30",
         "new_count": 0,
@@ -4863,6 +4893,14 @@
         "end_value": 4472,
         "baseline_date": "2026-12-27",
         "baseline_value": 4461,
+        "missing": false
+      },
+      {
+        "date": "2026-12-29",
+        "new_count": 7,
+        "end_value": 4479,
+        "baseline_date": "2026-12-28",
+        "baseline_value": 4472,
         "missing": false
       }
     ],
@@ -5771,16 +5809,24 @@
         "baseline_date": "2026-12-27",
         "baseline_value": 4461,
         "missing": false
+      },
+      {
+        "date": "2026-12-29",
+        "new_count": 7,
+        "end_value": 4479,
+        "baseline_date": "2026-12-28",
+        "baseline_value": 4472,
+        "missing": false
       }
     ],
-    "total_new": 165,
-    "days_counted": 26,
-    "days_total": 28,
+    "total_new": 172,
+    "days_counted": 27,
+    "days_total": 29,
     "stats": {
       "month": {
-        "total_new": 165,
-        "days_counted": 26,
-        "days_total": 28
+        "total_new": 172,
+        "days_counted": 27,
+        "days_total": 29
       },
       "last30": {
         "total_new": 172,
@@ -5788,14 +5834,14 @@
         "days_total": 30
       },
       "all": {
-        "total_new": 401,
-        "days_counted": 110,
-        "days_total": 113
+        "total_new": 408,
+        "days_counted": 111,
+        "days_total": 114
       }
     }
   },
   "meta": {
-    "daily_count": 111,
+    "daily_count": 112,
     "weekly_count": 17,
     "monthly_count": 4,
     "yearly_count": 1,
@@ -5806,7 +5852,7 @@
     "month_baseline_date": "2026-11-30",
     "year_baseline_date": "2025-12-31",
     "month_delta": {
-      "value": 165,
+      "value": 172,
       "baseline_date": "2026-11-30",
       "baseline_value": 4307,
       "has_baseline": true,
@@ -5814,7 +5860,7 @@
       "is_partial": false
     },
     "year_delta": {
-      "value": 796,
+      "value": 803,
       "baseline_date": "2025-12-31",
       "baseline_value": 3676,
       "has_baseline": true,

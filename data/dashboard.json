@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:25:11.761Z",
+  "generated_at": "2027-01-01T09:16:38.434Z",
   "latest_date": "2027-01-01",
   "total_days": 115,
   "metrics": [
@@ -5817,6 +5817,57 @@
       }
     }
   },
+  "yearly_new": {
+    "points": [
+      {
+        "year": "2025",
+        "end_date": "2025-12-31",
+        "end_value": 3676,
+        "baseline_date": "2024-12-31",
+        "baseline_value": 2995,
+        "new_count": 681,
+        "is_partial": false,
+        "source": "蔚来官方（2025 年末中国境内换电站）"
+      },
+      {
+        "year": "2026",
+        "end_date": "2026-12-31",
+        "end_value": 4524,
+        "baseline_date": "2025-12-31",
+        "baseline_value": 3676,
+        "new_count": 848,
+        "is_partial": false,
+        "source": "2026-12-31 官方口径快照"
+      },
+      {
+        "year": "2027",
+        "end_date": "2027-01-01",
+        "end_value": 4530,
+        "baseline_date": "2026-12-31",
+        "baseline_value": 4524,
+        "new_count": 6,
+        "is_partial": true,
+        "source": "进行中（当前累计 − 上年末基准）"
+      }
+    ],
+    "snapshots": [
+      {
+        "date": "2024-12-31",
+        "value": 2995,
+        "source": "蔚来官方（2024 年末中国境内换电站）"
+      },
+      {
+        "date": "2025-12-31",
+        "value": 3676,
+        "source": "蔚来官方（2025 年末中国境内换电站）"
+      },
+      {
+        "date": "2026-12-31",
+        "value": 4524,
+        "source": "2026-12-31 官方口径快照"
+      }
+    ]
+  },
   "meta": {
     "daily_count": 115,
     "weekly_count": 17,
@@ -5827,7 +5878,7 @@
   "period": {
     "month_key": "2027-01",
     "month_baseline_date": "2026-12-31",
-    "year_baseline_date": "2025-12-31",
+    "year_baseline_date": "2026-12-31",
     "month_delta": {
       "value": 6,
       "baseline_date": "2026-12-31",
@@ -5837,11 +5888,11 @@
       "is_partial": false
     },
     "year_delta": {
-      "value": 854,
-      "baseline_date": "2025-12-31",
-      "baseline_value": 3676,
+      "value": 6,
+      "baseline_date": "2026-12-31",
+      "baseline_value": 4524,
       "has_baseline": true,
-      "baseline_source": "蔚来官方公布数据（2025 年末换电站总数）"
+      "baseline_source": "2026-12-31 官方口径快照"
     }
   }
 }

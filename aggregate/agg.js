@@ -121,14 +121,65 @@ function buildYearly(records) {
   return { buckets, series: sb.series, count: buckets.length };
 }
 
+// 蔚来中国境内换电站年末累计基准（官方口径，用于"本年/每年新增换电站"）
+// - 2024-12-31 = 2,995（蔚来官网 2024 年末补能网络公告；全球口径 3,054 含海外，不可混用）
+// - 2025-12-31 = 3,676（蔚来 2025 ESG 报告 / 官网 2025 年末补能网络）
+// - 2026-12-31 = 4,524（2026 年末口径快照，与蔚来官网一致）
+const YEAR_END_SNAPSHOTS = [
+  { date: '2024-12-31', value: 2995, source: '蔚来官方（2024 年末中国境内换电站）' },
+  { date: '2025-12-31', value: 3676, source: '蔚来官方（2025 年末中国境内换电站）' },
+  { date: '2026-12-31', value: 4524, source: '2026-12-31 官方口径快照' },
+];
+
+// 计算"每年新增换电站统计表"：
+//   每年新增 = 该年 12-31 累计 − 上一年 12-31 累计
+//   2025 = 3,676 - 2,995 = 681；2026 = 4,524 - 3,676 = 848
+//   若当前年份尚无年末快照，则追加一行"进行中"的动态数据
+function computeYearlyNew(latest) {
+  const points = [];
+  for (let i = 1; i < YEAR_END_SNAPSHOTS.length; i++) {
+    const cur = YEAR_END_SNAPSHOTS[i];
+    const prev = YEAR_END_SNAPSHOTS[i - 1];
+    points.push({
+      year: cur.date.slice(0, 4),
+      end_date: cur.date,
+      end_value: cur.value,
+      baseline_date: prev.date,
+      baseline_value: prev.value,
+      new_count: cur.value - prev.value,
+      is_partial: false,
+      source: cur.source,
+    });
+  }
+  const last = YEAR_END_SNAPSHOTS[YEAR_END_SNAPSHOTS.length - 1];
+  const latestYear = String(latest.date || '').slice(0, 4);
+  if (latestYear && latestYear > last.date.slice(0, 4)) {
+    const curVal = Number(latest[PERIOD_METRIC]) || 0;
+    points.push({
+      year: latestYear,
+      end_date: latest.date,
+      end_value: curVal,
+      baseline_date: last.date,
+      baseline_value: last.value,
+      new_count: Math.max(0, curVal - last.value),
+      is_partial: true,
+      source: '进行中（当前累计 − 上年末基准）',
+    });
+  }
+  return { points, snapshots: YEAR_END_SNAPSHOTS };
+}
+
 // 计算"本月新增"和"本年新增"：
-// - 本月新增：当前累计 − 项目历史起点（2026-09-07）的累计（首期可能为 0，逐步增长）
-// - 本年新增：当前累计 − 蔚来官方公布的 2025-12-31 换电站总数（3,676 座）
-//   数据来源：蔚来官方年报；用作"本年新增换电站"的固定基准值，不依赖本地抓取历史
+// - 本月新增：当前累计 − 上个月最后一条记录的累计（自然月口径）
+// - 本年新增：当前累计 − 上一年 12-31 的官方累计基准（按当前年份自动切换）
+//   2027 年基准 = 4,524（2026-12-31），与本地抓取历史无关
 function computePeriod(records, latest, metricKey) {
-  // 蔚来官方公布：2025-12-31 换电站总数 = 3,676 座
-  const YEAR_BASE_DATE = '2025-12-31';
-  const YEAR_BASE_VALUE = 3676;
+  const latestYear = String(latest.date).slice(0, 4);
+  const prevYear = String(Number(latestYear) - 1);
+  const yearBase = YEAR_END_SNAPSHOTS.find(s => s.date.slice(0, 4) === prevYear)
+    || YEAR_END_SNAPSHOTS[YEAR_END_SNAPSHOTS.length - 1];
+  const YEAR_BASE_DATE = yearBase.date;
+  const YEAR_BASE_VALUE = yearBase.value;
 
   const curVal = Number(latest[metricKey]) || 0;
 
@@ -156,13 +207,13 @@ function computePeriod(records, latest, metricKey) {
     };
   }
 
-  // 年度：固定基准值，不依赖本地历史（蔚来官方 2025 年末数据）
+  // 年度：固定基准值，不依赖本地历史（按年份取上一年末官方累计）
   const yearDelta = {
     value: Math.max(0, curVal - YEAR_BASE_VALUE),
     baseline_date: YEAR_BASE_DATE,
     baseline_value: YEAR_BASE_VALUE,
     has_baseline: true,
-    baseline_source: '蔚来官方公布数据（2025 年末换电站总数）',
+    baseline_source: yearBase.source,
   };
 
   return {
@@ -473,6 +524,8 @@ function main() {
     monthly_new: computeMonthlyNew(records),
     // 每日新增换电站数量（从 2026-09-26 起）—— 柱状图数据源
     daily_new: computeDailyNew(records),
+    // 每年新增换电站统计表（2025 / 2026 / 本年进行中）
+    yearly_new: computeYearlyNew(latest),
     meta: {
       daily_count: daily.count,
       weekly_count: weekly.count,

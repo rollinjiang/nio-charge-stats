@@ -70,6 +70,14 @@ body { background:var(--bg); color:var(--text); transition:background .3s,color 
 .chart { width:100%; }
 .chart-lg { height:380px; }
 .chart-md { height:300px; }
+.yr-table { width:100%; border-collapse:collapse; font-size:13px; }
+.yr-table th, .yr-table td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--border); }
+.yr-table th:first-child, .yr-table td:first-child { text-align:left; }
+.yr-table th:last-child, .yr-table td:last-child { text-align:left; color:var(--muted); font-size:12px; }
+.yr-table th { color:var(--muted); font-weight:600; font-size:12px; }
+.yr-table tbody tr:last-child td { border-bottom:none; }
+.yr-add { color:var(--accent); font-weight:800; }
+.yr-tag { display:inline-block; font-size:11px; padding:2px 6px; border-radius:5px; background:var(--bg); border:1px solid var(--border); color:var(--muted); margin-left:6px; }
 
 .legend-note { display:flex; gap:14px; flex-wrap:wrap; padding:8px 0 4px; }
 .legend-note span { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
@@ -180,6 +188,17 @@ html[data-theme="dark"] .live-tag { color:#7AC77A; }
     <div class="chart chart-lg" id="chartDay"></div>
   </div>
 
+  <div class="panel" style="margin-bottom:18px;">
+    <div class="panel-head">
+      <span class="panel-title">每年新增换电站统计表</span>
+      <span class="panel-hint" id="yearlyHint">口径：当年 12/31 累计 − 上一年 12/31 累计（中国境内）</span>
+    </div>
+    <table class="yr-table">
+      <thead><tr><th>年份</th><th>年末累计（座）</th><th>上年末累计（座）</th><th>当年新增（座）</th><th>说明</th></tr></thead>
+      <tbody id="yearlyBody"></tbody>
+    </table>
+  </div>
+
   <div class="note">
     <b>数据说明</b> · 数据抓取自蔚来官网充电地图（<code>charger-map</code>）公开接口，无需登录。<br>
     · <b>顶部「全国实时数据」区</b>（换电站总数 / 高速公路换电站数量 / 充电站数量）由<b>浏览器直连蔚来接口</b>获取，打开页面即为最新值，无需等待定时任务；<b>每 5 分钟自动刷新</b>，也可点右上角「🔄 刷新」手动拉取。若接口不可达，卡片自动回退到每日快照并标注。<br>
@@ -187,7 +206,8 @@ html[data-theme="dark"] .live-tag { color:#7AC77A; }
     · <b>蔚来能源充电站数量</b>（<code>power_charge_station_device_num_total</code>）为充电站<b>座数</b>；已验证：换电站 4,071 + 充电站 5,252 = 9,323，与充换电站总数完全吻合。<br>
     · 「高速公路换电站」对应城际高速换电站（<code>intercity_swap_station_num</code>）。<br>
     · <b>本月新增换电站</b> = 当前累计换电站 − <b>上个月最后一条记录的累计</b>（自然月口径，跨月自动归零重算）。例：10 月新增 = 10 月最新累计 − 9/30 累计。<br>
-    · <b>本年新增换电站</b> = 当前累计换电站 − <b>3,676</b>（<b>蔚来官方公布 2025-12-31 换电站总数</b>，作为本年固定基准值，与本地抓取历史无关）。<br>
+    · <b>本年新增换电站</b> = 当前累计换电站 − <b>上一年 12-31 的蔚来中国境内换电站累计</b>（按年份自动切换）。2026 年基准为 2025-12-31 的 <b>3,676</b> 座（全年新增 848 座）；<b>2027 年基准为 2026-12-31 的 4,524 座</b>，与本地抓取历史无关。<br>
+    · <b>每年新增换电站统计表</b>：按各年 12-31 累计与上一年 12-31 累计之差计算，2024 年末 2,995 座（蔚来官方）、2025 年末 3,676 座（蔚来官方）、2026 年末 4,524 座；故 2025 年新增 <b>681</b> 座、2026 年新增 <b>848</b> 座，当前年份逐日滚动显示「进行中」。均为<b>净增</b>（站点总数变化），非逐站上线数。<br>
     · <b>每月新建数量</b>（如下两图）：<b>按自然月统计</b>，当月新增 = 该自然月末累计 − 上月末累计（如 10 月 = 10/31 累计 − 9/30 累计）。当月未结束前显示「进行中」并逐日滚动，跨月后自动锁定。<b>2026-09 为首月，数据自 9/7 才开始抓取，不是完整自然月</b>，图上以 <b>9月*</b> 虚线描边标注，其数值（换电站 84 座）覆盖 9/7–9/30。<br>
     · 月度数据固化保存于 <code>data/monthly_new.json</code>，即使每日历史被清理也不会丢失。柱状图上悬停可查看当期明细。<br>
     · 更新频率：<b>每天 2 次</b>（北京时间 08:30 / 20:30）。趋势图随每日积累自动增长。指标为<b>累计值</b>。<br>
@@ -375,6 +395,60 @@ async function refreshRealtime(){
   if(dashboard){ buildKpis(); updateUpdatedNote(); }
 }
 
+// 蔚来中国境内换电站年末累计基准（官方口径，用于「本年新增」与「每年新增统计表」）
+const YEAR_END_SNAPSHOTS = [
+  { date:'2024-12-31', value:2995, source:'蔚来官方（2024 年末中国境内换电站）' },
+  { date:'2025-12-31', value:3676, source:'蔚来官方（2025 年末中国境内换电站）' },
+  { date:'2026-12-31', value:4524, source:'2026-12-31 官方口径快照' },
+];
+function yearBaselineFor(yearStr){
+  const prev = String(Number(yearStr) - 1);
+  return YEAR_END_SNAPSHOTS.find(s => s.date.slice(0,4) === prev) || YEAR_END_SNAPSHOTS[YEAR_END_SNAPSHOTS.length - 1];
+}
+function swapTotalOf(d){
+  return Number(d && d.latest && d.latest.swap_station_num_for_com && d.latest.swap_station_num_for_com.value) || 0;
+}
+// 前端按年份基准实时计算「本年新增」，避免线上缓存旧口径的 period.year_delta
+function yearDeltaOf(d){
+  const y = String((d && d.latest_date) || '').slice(0,4);
+  const b = yearBaselineFor(y);
+  return { value: Math.max(0, swapTotalOf(d) - b.value), baseline_date: b.date, baseline_value: b.value,
+           has_baseline: true, baseline_source: b.source };
+}
+function yearlyPoints(d){
+  if (d && d.yearly_new && Array.isArray(d.yearly_new.points) && d.yearly_new.points.length) return d.yearly_new.points;
+  const pts = [];
+  for (let i = 1; i < YEAR_END_SNAPSHOTS.length; i++){
+    const cur = YEAR_END_SNAPSHOTS[i], prev = YEAR_END_SNAPSHOTS[i-1];
+    pts.push({ year:cur.date.slice(0,4), end_date:cur.date, end_value:cur.value,
+               baseline_date:prev.date, baseline_value:prev.value, new_count:cur.value-prev.value,
+               is_partial:false, source:'官方年末累计之差' });
+  }
+  const last = YEAR_END_SNAPSHOTS[YEAR_END_SNAPSHOTS.length - 1];
+  const ly = String((d && d.latest_date) || '').slice(0,4);
+  if (ly && ly > last.date.slice(0,4)){
+    const curVal = swapTotalOf(d);
+    pts.push({ year:ly, end_date:d.latest_date, end_value:curVal,
+               baseline_date:last.date, baseline_value:last.value,
+               new_count:Math.max(0, curVal - last.value), is_partial:true,
+               source:'进行中（当前累计 − 上年末基准）' });
+  }
+  return pts;
+}
+function renderYearlyTable(){
+  const body = document.getElementById('yearlyBody');
+  if (!body) return;
+  const pts = dashboard ? yearlyPoints(dashboard) : [];
+  if (!pts.length){ body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted)">暂无年度数据</td></tr>'; return; }
+  body.innerHTML = pts.map(p => `<tr>
+    <td><b>${p.year}</b>${p.is_partial ? '<span class="yr-tag">进行中</span>' : ''}</td>
+    <td>${fmtFull(p.end_value)} <span style="color:var(--muted);font-size:11px">(${p.end_date})</span></td>
+    <td>${fmtFull(p.baseline_value)} <span style="color:var(--muted);font-size:11px">(${p.baseline_date})</span></td>
+    <td class="yr-add">+${fmtFull(p.new_count)}</td>
+    <td>${p.is_partial ? '截至最新快照，跨年后锁定' : '完整自然年 · 净增'}</td>
+  </tr>`).join('');
+}
+
 function buildKpis(){
   const latest = dashboard.latest;
   // 换电站总数 / 高速公路换电站 / 充电站数量已移至上方「实时数据」区，此处不再重复展示
@@ -382,14 +456,14 @@ function buildKpis(){
     {key:'power_swap_charge_device_num_total'},
   ];
   // 本期新增卡片定义
-  // - 本月新增换电站：基准日 = 项目历史起点 2026-09-07（来自本地抓取历史）
-  // - 本年新增换电站：基准日 = 2025-12-31，基准值 = 3,676（蔚来官方公布数据，与本地历史无关）
+  // - 本月新增换电站：基准 = 上个月最后一条记录的累计（自然月）
+  // - 本年新增换电站：基准 = 上一年 12-31 的官方累计（2027 年为 4,524）
   const period = dashboard.period || {};
   const monthData = period.month_delta || { value:0, has_baseline:false, baseline_date: period.month_baseline_date || '2026-09-07' };
-  const yearData  = period.year_delta  || { value:0, has_baseline:false, baseline_date: period.year_baseline_date  || '2025-12-31' };
+  const yearData  = yearDeltaOf(dashboard);
   const periodDefs = [
     { key:'month', label:'本月新增换电站', data: monthData, periodStart: monthData.baseline_date || '2026-09-07', color:'#FB8C00' },
-    { key:'year',  label:'本年新增换电站', data: yearData,  periodStart: yearData.baseline_date  || '2025-12-31', color:'#8E24AA' },
+    { key:'year',  label:'本年新增换电站', data: yearData,  periodStart: yearData.baseline_date  || '2026-12-31', color:'#8E24AA' },
   ];
 
   const grid = document.getElementById('kpiGrid');
@@ -433,8 +507,8 @@ function buildKpis(){
       : `自 ${pd.periodStart} 起`;
     let note;
     if (pd.key === 'year') {
-      // 本年新增：基准为蔚来官方 2025-12-31 数据（3,676 座）
-      note = `对比 ${data.baseline_date} · 蔚来官方：${fmtFull(data.baseline_value||0)} 座`;
+      // 本年新增：基准为上一年 12-31 的蔚来中国境内换电站累计（2027 年为 4,524 座）
+      note = `基准：${fmtFull(data.baseline_value||0)} 座`;
     } else if (data.has_baseline) {
       note = `对比 ${data.baseline_date} 累计`;
     } else {
@@ -686,6 +760,7 @@ function renderAll(){
   renderMain();
   renderSwap();
   renderDay();
+  renderYearlyTable();
   if (realtime) updateUpdatedNote();
   charts.main && charts.main.resize();
   charts.swap && charts.swap.resize();

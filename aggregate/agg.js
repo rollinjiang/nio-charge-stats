@@ -260,6 +260,33 @@ const OFFICIAL_SWAP_MONTHS = [
     baseline_date:'2026-07-31', baseline_value:3991, end_value:4058, source:'蔚来官网 NO.4052（8/30 月末公告）' },
 ];
 
+// 2026 年 1-8 月官方月末充电站累计（蔚来官网 power-articles 补能网络公告，中国境内口径）
+// 基准 2025-12-31 = 4,852 座来自蔚来 2025 ESG 报告「蔚来中国充换电网络 *截至2025.12.31」；
+// 2026-09-30 官方 5,337 与本地抓取完全一致，口径可无缝衔接。
+const OFFICIAL_CHARGE_MONTHS = [
+  { month:'2026-01', start_date:'2026-01-01', end_date:'2026-01-31', days:31,
+    baseline_date:'2025-12-31', baseline_value:4852, end_value:4896, source:'蔚来官网 NO.3722' },
+  { month:'2026-02', start_date:'2026-02-01', end_date:'2026-02-28', days:28,
+    baseline_date:'2026-01-31', baseline_value:4896, end_value:4933, source:'蔚来官网 NO.3751' },
+  { month:'2026-03', start_date:'2026-03-01', end_date:'2026-03-31', days:31,
+    baseline_date:'2026-02-28', baseline_value:4933, end_value:4960, source:'蔚来官网 NO.3783' },
+  { month:'2026-04', start_date:'2026-04-01', end_date:'2026-04-30', days:30,
+    baseline_date:'2026-03-31', baseline_value:4960, end_value:5009, source:'蔚来官网 NO.3822' },
+  { month:'2026-05', start_date:'2026-05-01', end_date:'2026-05-31', days:31,
+    baseline_date:'2026-04-30', baseline_value:5009, end_value:5047, source:'蔚来官网 NO.3885' },
+  { month:'2026-06', start_date:'2026-06-01', end_date:'2026-06-30', days:30,
+    baseline_date:'2026-05-31', baseline_value:5047, end_value:5096, source:'蔚来官网 NO.3949' },
+  { month:'2026-07', start_date:'2026-07-01', end_date:'2026-07-31', days:31,
+    baseline_date:'2026-06-30', baseline_value:5096, end_value:5153, source:'蔚来官网 NO.3990' },
+  { month:'2026-08', start_date:'2026-08-01', end_date:'2026-08-31', days:31,
+    baseline_date:'2026-07-31', baseline_value:5153, end_value:5240, source:'蔚来官网 NO.4059' },
+];
+
+const OFFICIAL_MONTHS_BY_METRIC = {
+  swap: OFFICIAL_SWAP_MONTHS,
+  charge: OFFICIAL_CHARGE_MONTHS,
+};
+
 // 需要统计月度新增的两个指标
 const MONTHLY_METRICS = [
   { key: 'swap_station_num_for_com',            metric: 'swap',  label: '每月新建换电站数量', color: '#1E88E5' },
@@ -327,24 +354,26 @@ function computeMonthlyNew(records) {
         is_first_month: isFirstMonth,
       };
     }
-    // 首个月份（2026-09）缺少本地 8 月历史时，用官方 8 月末累计作为换电站的跨月基线，
-    // 使换电站 9 月恢复为完整自然月（4,155 − 4,058 = 97）；充电站无官方回溯，仍从 9/7 起。
+    // 首个月份（2026-09）缺少本地 8 月历史时，用官方 8 月末累计作为跨月基线，
+    // 使 9 月换电站（4,155 − 4,058 = 97）与充电站（5,337 − 5,240 = 97）都恢复为完整自然月。
     if (isFirstMonth) {
       const [y, mo] = m.split('-').map(Number);
       const prevDate = new Date(Date.UTC(y, mo - 2, 1));
       const prevMonth = `${prevDate.getUTCFullYear()}-${pad(prevDate.getUTCMonth() + 1)}`;
-      const officialPrev = OFFICIAL_SWAP_MONTHS.find(o => o.month === prevMonth);
-      if (officialPrev) {
-        const endVal = Number(last.swap_station_num_for_com) || 0;
-        entry.swap = {
-          baseline_date: officialPrev.end_date,
-          baseline_value: officialPrev.end_value,
-          end_value: endVal,
-          new_count: Math.max(0, endVal - officialPrev.end_value),
-          is_first_month: false,
-          is_partial: false,
-          source: `基线来自官方月末快照（${officialPrev.source}）`,
-        };
+      for (const mm of MONTHLY_METRICS) {
+        const officialPrev = (OFFICIAL_MONTHS_BY_METRIC[mm.metric] || []).find(o => o.month === prevMonth);
+        if (officialPrev) {
+          const endVal = Number(last[mm.key]) || 0;
+          entry[mm.metric] = {
+            baseline_date: officialPrev.end_date,
+            baseline_value: officialPrev.end_value,
+            end_value: endVal,
+            new_count: Math.max(0, endVal - officialPrev.end_value),
+            is_first_month: false,
+            is_partial: false,
+            source: `基线来自官方月末快照（${officialPrev.source}）`,
+          };
+        }
       }
     }
     computed[m] = entry;
@@ -353,27 +382,30 @@ function computeMonthlyNew(records) {
 
   // 合并：以 computed 为准，但保留快照里已完结、当前算不出来的月份
   const merged = Object.assign({}, snapshot.months);
-  // 注入 2026-01..08 官方月末换电站快照（仅 swap，charge 缺失则留空）
-  for (const o of OFFICIAL_SWAP_MONTHS) {
-    const old = merged[o.month] || {};
-    merged[o.month] = Object.assign({}, old, {
-      month: o.month,
-      start_date: o.start_date,
-      end_date: o.end_date,
-      period_start: `${o.month}-01`,
-      period_end: o.end_date,
-      days: o.days,
-      is_partial: false,
-      swap: {
-        baseline_date: o.baseline_date,
-        baseline_value: o.baseline_value,
-        end_value: o.end_value,
-        new_count: o.end_value - o.baseline_value,
-        is_first_month: false,
+  // 注入 2026-01..08 官方月末快照（换电站 + 充电站，逐指标合并）
+  for (const metric of Object.keys(OFFICIAL_MONTHS_BY_METRIC)) {
+    for (const o of OFFICIAL_MONTHS_BY_METRIC[metric]) {
+      const old = merged[o.month] || {};
+      merged[o.month] = Object.assign({}, old, {
+        month: o.month,
+        start_date: o.start_date,
+        end_date: o.end_date,
+        period_start: `${o.month}-01`,
+        period_end: o.end_date,
+        days: o.days,
         is_partial: false,
-        source: o.source,
-      },
-    });
+        [metric]: {
+          baseline_date: o.baseline_date,
+          baseline_value: o.baseline_value,
+          end_value: o.end_value,
+          new_count: o.end_value - o.baseline_value,
+          is_first_month: false,
+          is_partial: false,
+          period_end: o.end_date,
+          source: o.source,
+        },
+      });
+    }
   }
   for (const m of Object.keys(computed)) {
     merged[m] = Object.assign({}, merged[m] || {}, computed[m]);
@@ -406,7 +438,7 @@ function computeMonthlyNew(records) {
         : (e.is_partial !== undefined ? !!e.is_partial : !!(e.start_date && !e.start_date.endsWith('-01'))),
       source: d.source || null,
       period_start: e.period_start || `${k}-01`,
-      period_end: e.period_end || null,
+      period_end: d.period_end || e.period_end || null,
       days: Number(e.days) || 0,
     };
   });

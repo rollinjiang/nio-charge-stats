@@ -208,7 +208,7 @@ html[data-theme="dark"] .live-tag { color:#7AC77A; }
     · <b>本月新增换电站</b> = 当前累计换电站 − <b>上个月最后一条记录的累计</b>（自然月口径，跨月自动归零重算）。例：10 月新增 = 10 月最新累计 − 9/30 累计。<br>
     · <b>本年新增换电站</b> = 当前累计换电站 − <b>上一年 12-31 的蔚来中国境内换电站累计</b>（按年份自动切换）。2026 年基准为 2025-12-31 的 <b>3,676</b> 座（全年新增 848 座）；<b>2027 年基准为 2026-12-31 的 4,524 座</b>，与本地抓取历史无关。<br>
     · <b>每年新增换电站统计表</b>：按各年 12-31 累计与上一年 12-31 累计之差计算，2024 年末 2,995 座（蔚来官方）、2025 年末 3,676 座（蔚来官方）、2026 年末 4,524 座；故 2025 年新增 <b>681</b> 座、2026 年新增 <b>848</b> 座，当前年份逐日滚动显示「进行中」。均为<b>净增</b>（站点总数变化），非逐站上线数。<br>
-    · <b>每月新建数量</b>（如下两图）：<b>按自然月统计</b>，当月新增 = 该自然月末累计 − 上月末累计（如 10 月 = 10/31 累计 − 9/30 累计）。当月未结束前显示「进行中」并逐日滚动，跨月后自动锁定。<b>2026-09 为首月，数据自 9/7 才开始抓取，不是完整自然月</b>，图上以 <b>9月*</b> 虚线描边标注，其数值（换电站 84 座）覆盖 9/7–9/30。<br>
+    · <b>每月新建数量</b>（如下两图）：<b>按自然月统计</b>，当月新增 = 该自然月末累计 − 上月末累计（如 10 月 = 10/31 累计 − 9/30 累计）。当月未结束前显示「进行中」并逐日滚动，跨月后自动锁定。<b>换电站图已回溯补齐 2026 年 1–8 月</b>（依据蔚来官网 power-articles 各月末补能网络公告，中国境内口径，悬停可看文号）；9 月按 8 月末 4,058 → 9 月末 4,155 计 <b>97 座</b>，为完整自然月（9/30 官方值与本地抓取一致）。<b>充电站图仍自 2026-09-07 起抓取</b>，9 月非完整自然月，以 <b>9月*</b> 虚线描边标注（85 座，覆盖 9/7–9/30）。<br>
     · 月度数据固化保存于 <code>data/monthly_new.json</code>，即使每日历史被清理也不会丢失。柱状图上悬停可查看当期明细。<br>
     · 更新频率：<b>每天 2 次</b>（北京时间 08:30 / 20:30）。趋势图随每日积累自动增长。指标为<b>累计值</b>。<br>
     · <b>本月每日新增换电站数量</b>（上方独立柱状图）：<b>逐日滚动统计</b>，默认显示当前自然月（从当月 1 号起，跨月自动切到新月份）；右上角可切换 <b>本月 / 近 30 天 / 全部</b>。<b>当日新增 = 当日累计 − 上一条记录累计</b>（每月 1 号的基线取上月末）。某天未抓到数据则该位置留空，不按 0 处理。
@@ -525,10 +525,36 @@ function buildKpis(){
 // ---------- 每月新建数量（柱状图）----------
 // 读取 dashboard.monthly_new.series[metricKey].points
 // 每个 point: { month, new_count, end_value, baseline_value, baseline_date, is_complete, is_first_month, days }
+// 2026 年 1-8 月官方月末换电站累计（蔚来官网 power-articles 补能网络公告）
+// 前端兜底：若命中尚未更新的旧版镜像缓存，仍可补齐 1-8 月并修正 9 月为完整自然月
+const OFFICIAL_SWAP_2026 = [
+  { month:'2026-01', end_date:'2026-01-31', baseline_date:'2025-12-31', baseline_value:3676, end_value:3726, new_count:50, source:'蔚来官网 NO.3726' },
+  { month:'2026-02', end_date:'2026-02-28', baseline_date:'2026-01-31', baseline_value:3726, end_value:3751, new_count:25, source:'蔚来官网 NO.3751' },
+  { month:'2026-03', end_date:'2026-03-31', baseline_date:'2026-02-28', baseline_value:3751, end_value:3786, new_count:35, source:'蔚来官网 NO.3774' },
+  { month:'2026-04', end_date:'2026-04-30', baseline_date:'2026-03-31', baseline_value:3786, end_value:3838, new_count:52, source:'蔚来官网 NO.3822' },
+  { month:'2026-05', end_date:'2026-05-31', baseline_date:'2026-04-30', baseline_value:3838, end_value:3886, new_count:48, source:'蔚来官网 NO.3886' },
+  { month:'2026-06', end_date:'2026-06-30', baseline_date:'2026-05-31', baseline_value:3886, end_value:3956, new_count:70, source:'蔚来官网 NO.3956' },
+  { month:'2026-07', end_date:'2026-07-31', baseline_date:'2026-06-30', baseline_value:3956, end_value:3991, new_count:35, source:'蔚来官网 NO.3990/3991' },
+  { month:'2026-08', end_date:'2026-08-30', baseline_date:'2026-07-31', baseline_value:3991, end_value:4058, new_count:67, source:'蔚来官网 NO.4052' },
+];
 function monthlyData(metricKey){
   const mn = dashboard && dashboard.monthly_new;
-  if (!mn || !mn.series || !mn.series[metricKey]) return null;
-  return mn.series[metricKey];
+  const s = mn && mn.series && mn.series[metricKey];
+  if (!s) return null;
+  if (metricKey !== 'swap') return s;
+  const have = new Set(s.points.map(p => p.month));
+  const backfill = OFFICIAL_SWAP_2026.filter(o => !have.has(o.month)).map(o => ({
+    ...o, is_complete:true, is_first_month:false, is_partial:false,
+    period_start:`${o.month}-01`, period_end:o.end_date, days:null,
+  }));
+  const pts = [...backfill, ...s.points.map(p => {
+    if (p.month === '2026-09' && p.is_partial && p.baseline_value === 4071) {
+      return { ...p, new_count:97, baseline_date:'2026-08-30', baseline_value:4058,
+               is_partial:false, source:'基线来自官方月末快照（蔚来官网 NO.4052）' };
+    }
+    return p;
+  })].sort((a,b) => a.month.localeCompare(b.month));
+  return { ...s, points: pts };
 }
 
 function buildMonthlyBarOption(metricKey, color){
@@ -556,13 +582,15 @@ function buildMonthlyBarOption(metricKey, color){
         const i = params[0].dataIndex;
         const p = pts[i];
         const done = p.is_complete ? '已完结' : '进行中';
+        const backfill = metricKey === 'swap' && p.month <= '2026-08';
         const range = p.is_partial
           ? `数据自 ${p.baseline_date} 起（非完整自然月）`
-          : `自然月 ${p.period_start} ~ ${p.period_end}`;
+          : (backfill ? `官方月末公告回溯 · ${p.source || ''}` : `自然月 ${p.period_start} ~ ${p.period_end}`);
         return `<b>${p.month}</b>（${done}）<br>`+
                `当月新增：<b style="color:${color}">${p.new_count}</b> 座<br>`+
                `<span style="opacity:.7">${range}</span><br>`+
-               `<span style="opacity:.7">期间 ${p.baseline_value} → ${p.end_value} · 共 ${p.days} 天数据</span>`;
+               `<span style="opacity:.7">期间 ${p.baseline_value} → ${p.end_value}${p.days ? ` · 共 ${p.days} 天数据` : ''}</span>`+
+               (!backfill && p.source ? `<br><span style="opacity:.7">${p.source}</span>` : '');
       },
     },
     xAxis:{

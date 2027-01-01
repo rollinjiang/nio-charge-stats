@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:25:11.761Z",
+  "generated_at": "2027-01-01T09:22:44.588Z",
   "months": {
     "2026-09": {
       "month": "2026-09",
@@ -8,11 +8,13 @@
       "days": 24,
       "is_complete": true,
       "swap": {
-        "baseline_date": "2026-09-07",
-        "baseline_value": 4071,
+        "baseline_date": "2026-08-30",
+        "baseline_value": 4058,
         "end_value": 4155,
-        "new_count": 84,
-        "is_first_month": true
+        "new_count": 97,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "基线来自官方月末快照（蔚来官网 NO.4052（8/30 月末公告））"
       },
       "charge": {
         "baseline_date": "2026-09-07",
@@ -120,6 +122,158 @@
         "new_count": 8,
         "is_first_month": false
       }
+    },
+    "2026-01": {
+      "month": "2026-01",
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-31",
+      "period_start": "2026-01-01",
+      "period_end": "2026-01-31",
+      "days": 31,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2025-12-31",
+        "baseline_value": 3676,
+        "end_value": 3726,
+        "new_count": 50,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.3726"
+      },
+      "is_complete": true
+    },
+    "2026-02": {
+      "month": "2026-02",
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "period_start": "2026-02-01",
+      "period_end": "2026-02-28",
+      "days": 28,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2026-01-31",
+        "baseline_value": 3726,
+        "end_value": 3751,
+        "new_count": 25,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.3751"
+      },
+      "is_complete": true
+    },
+    "2026-03": {
+      "month": "2026-03",
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-31",
+      "period_start": "2026-03-01",
+      "period_end": "2026-03-31",
+      "days": 31,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2026-02-28",
+        "baseline_value": 3751,
+        "end_value": 3786,
+        "new_count": 35,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.3774"
+      },
+      "is_complete": true
+    },
+    "2026-04": {
+      "month": "2026-04",
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-30",
+      "period_start": "2026-04-01",
+      "period_end": "2026-04-30",
+      "days": 30,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2026-03-31",
+        "baseline_value": 3786,
+        "end_value": 3838,
+        "new_count": 52,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.3822"
+      },
+      "is_complete": true
+    },
+    "2026-05": {
+      "month": "2026-05",
+      "start_date": "2026-05-01",
+      "end_date": "2026-05-31",
+      "period_start": "2026-05-01",
+      "period_end": "2026-05-31",
+      "days": 31,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2026-04-30",
+        "baseline_value": 3838,
+        "end_value": 3886,
+        "new_count": 48,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.3886"
+      },
+      "is_complete": true
+    },
+    "2026-06": {
+      "month": "2026-06",
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-30",
+      "period_start": "2026-06-01",
+      "period_end": "2026-06-30",
+      "days": 30,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2026-05-31",
+        "baseline_value": 3886,
+        "end_value": 3956,
+        "new_count": 70,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.3956"
+      },
+      "is_complete": true
+    },
+    "2026-07": {
+      "month": "2026-07",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-31",
+      "period_start": "2026-07-01",
+      "period_end": "2026-07-31",
+      "days": 31,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2026-06-30",
+        "baseline_value": 3956,
+        "end_value": 3991,
+        "new_count": 35,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.3990/3991"
+      },
+      "is_complete": true
+    },
+    "2026-08": {
+      "month": "2026-08",
+      "start_date": "2026-08-01",
+      "end_date": "2026-08-30",
+      "period_start": "2026-08-01",
+      "period_end": "2026-08-30",
+      "days": 30,
+      "is_partial": false,
+      "swap": {
+        "baseline_date": "2026-07-31",
+        "baseline_value": 3991,
+        "end_value": 4058,
+        "new_count": 67,
+        "is_first_month": false,
+        "is_partial": false,
+        "source": "蔚来官网 NO.4052（8/30 月末公告）"
+      },
+      "is_complete": true
     }
   }
 }

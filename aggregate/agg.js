@@ -238,6 +238,28 @@ function computePeriod(records, latest, metricKey) {
 // ============================================================
 const MONTHLY_SNAPSHOT = path.join(DATA_DIR, 'monthly_new.json');
 
+// 2026 年 1-8 月官方月末换电站累计（蔚来官网 power-articles 补能网络公告，中国境内口径）
+// 项目自 2026-09-07 才开始抓取，这 8 个月用官方月末快照回溯补齐；
+// 2026-09-30 官方 4,155 与本地抓取完全一致，口径可无缝衔接。
+const OFFICIAL_SWAP_MONTHS = [
+  { month:'2026-01', start_date:'2026-01-01', end_date:'2026-01-31', days:31,
+    baseline_date:'2025-12-31', baseline_value:3676, end_value:3726, source:'蔚来官网 NO.3726' },
+  { month:'2026-02', start_date:'2026-02-01', end_date:'2026-02-28', days:28,
+    baseline_date:'2026-01-31', baseline_value:3726, end_value:3751, source:'蔚来官网 NO.3751' },
+  { month:'2026-03', start_date:'2026-03-01', end_date:'2026-03-31', days:31,
+    baseline_date:'2026-02-28', baseline_value:3751, end_value:3786, source:'蔚来官网 NO.3774' },
+  { month:'2026-04', start_date:'2026-04-01', end_date:'2026-04-30', days:30,
+    baseline_date:'2026-03-31', baseline_value:3786, end_value:3838, source:'蔚来官网 NO.3822' },
+  { month:'2026-05', start_date:'2026-05-01', end_date:'2026-05-31', days:31,
+    baseline_date:'2026-04-30', baseline_value:3838, end_value:3886, source:'蔚来官网 NO.3886' },
+  { month:'2026-06', start_date:'2026-06-01', end_date:'2026-06-30', days:30,
+    baseline_date:'2026-05-31', baseline_value:3886, end_value:3956, source:'蔚来官网 NO.3956' },
+  { month:'2026-07', start_date:'2026-07-01', end_date:'2026-07-31', days:31,
+    baseline_date:'2026-06-30', baseline_value:3956, end_value:3991, source:'蔚来官网 NO.3990/3991' },
+  { month:'2026-08', start_date:'2026-08-01', end_date:'2026-08-30', days:30,
+    baseline_date:'2026-07-31', baseline_value:3991, end_value:4058, source:'蔚来官网 NO.4052（8/30 月末公告）' },
+];
+
 // 需要统计月度新增的两个指标
 const MONTHLY_METRICS = [
   { key: 'swap_station_num_for_com',            metric: 'swap',  label: '每月新建换电站数量', color: '#1E88E5' },
@@ -305,12 +327,54 @@ function computeMonthlyNew(records) {
         is_first_month: isFirstMonth,
       };
     }
+    // 首个月份（2026-09）缺少本地 8 月历史时，用官方 8 月末累计作为换电站的跨月基线，
+    // 使换电站 9 月恢复为完整自然月（4,155 − 4,058 = 97）；充电站无官方回溯，仍从 9/7 起。
+    if (isFirstMonth) {
+      const [y, mo] = m.split('-').map(Number);
+      const prevDate = new Date(Date.UTC(y, mo - 2, 1));
+      const prevMonth = `${prevDate.getUTCFullYear()}-${pad(prevDate.getUTCMonth() + 1)}`;
+      const officialPrev = OFFICIAL_SWAP_MONTHS.find(o => o.month === prevMonth);
+      if (officialPrev) {
+        const endVal = Number(last.swap_station_num_for_com) || 0;
+        entry.swap = {
+          baseline_date: officialPrev.end_date,
+          baseline_value: officialPrev.end_value,
+          end_value: endVal,
+          new_count: Math.max(0, endVal - officialPrev.end_value),
+          is_first_month: false,
+          is_partial: false,
+          source: `基线来自官方月末快照（${officialPrev.source}）`,
+        };
+      }
+    }
     computed[m] = entry;
     prevMonthEnd = { month: m, record: last };
   }
 
   // 合并：以 computed 为准，但保留快照里已完结、当前算不出来的月份
   const merged = Object.assign({}, snapshot.months);
+  // 注入 2026-01..08 官方月末换电站快照（仅 swap，charge 缺失则留空）
+  for (const o of OFFICIAL_SWAP_MONTHS) {
+    const old = merged[o.month] || {};
+    merged[o.month] = Object.assign({}, old, {
+      month: o.month,
+      start_date: o.start_date,
+      end_date: o.end_date,
+      period_start: `${o.month}-01`,
+      period_end: o.end_date,
+      days: o.days,
+      is_partial: false,
+      swap: {
+        baseline_date: o.baseline_date,
+        baseline_value: o.baseline_value,
+        end_value: o.end_value,
+        new_count: o.end_value - o.baseline_value,
+        is_first_month: false,
+        is_partial: false,
+        source: o.source,
+      },
+    });
+  }
   for (const m of Object.keys(computed)) {
     merged[m] = Object.assign({}, merged[m] || {}, computed[m]);
   }
@@ -322,10 +386,13 @@ function computeMonthlyNew(records) {
     merged[k].is_complete = k !== lastKey;
   }
 
-  // 输出给前端的有序数组
-  const toArray = metric => keys.map(k => {
+  // 输出给前端的有序数组（按指标过滤无数据的月份，并使用指标级 is_partial）
+  const toArray = metric => keys.filter(k => {
+    const d = merged[k][metric];
+    return d && d.new_count != null && d.end_value != null;
+  }).map(k => {
     const e = merged[k];
-    const d = e[metric] || {};
+    const d = e[metric];
     return {
       month: k,
       new_count: Number(d.new_count) || 0,
@@ -334,9 +401,10 @@ function computeMonthlyNew(records) {
       baseline_date: d.baseline_date || null,
       is_complete: !!e.is_complete,
       is_first_month: !!d.is_first_month,
-      is_partial: e.is_partial !== undefined
-        ? !!e.is_partial
-        : !!(e.start_date && !e.start_date.endsWith('-01')),
+      is_partial: d.is_partial !== undefined
+        ? !!d.is_partial
+        : (e.is_partial !== undefined ? !!e.is_partial : !!(e.start_date && !e.start_date.endsWith('-01'))),
+      source: d.source || null,
       period_start: e.period_start || `${k}-01`,
       period_end: e.period_end || null,
       days: Number(e.days) || 0,
